@@ -6,16 +6,42 @@ Hook（フック）は、Claude Code の**ライフサイクルの各イベン�
 自分で書いたスクリプトを自動で差し込む**仕組みです。Claude の判断に依存せず、
 **機械的に・確実に**処理を強制できるのが最大の特徴です。
 
-発動できるイベントはツール実行の前後だけではありません。主なものは以下:
+発動できるイベントはツール実行の前後だけではありません（30種類以上あります）。主なものは以下:
 
-- `PreToolUse` / `PostToolUse` … ツール実行の直前 / 直後
-- `UserPromptSubmit` … ユーザーがプロンプトを送信したとき
-- `Stop` / `SubagentStop` … 応答の停止時 / サブエージェントの停止時
-- `SessionStart` / `SessionEnd` … セッションの開始 / 終了
-- `Notification` … 通知が出るとき / `PreCompact` … 文脈圧縮の直前
+| 分類 | イベント | タイミング |
+|---|---|---|
+| ツール | `PreToolUse` / `PostToolUse` | ツール実行の直前 / 直後 |
+| | `PostToolUseFailure` | ツール実行が失敗した後 |
+| 権限 | `PermissionRequest` | ツール実行に権限の判断が必要になったとき |
+| | `PermissionDenied` | auto モードがツール実行を拒否したとき |
+| プロンプト・応答 | `UserPromptSubmit` | ユーザーがプロンプトを送信したとき |
+| | `Stop` / `StopFailure` | 応答の終了時 / API エラーで応答が終わったとき |
+| サブエージェント | `SubagentStart` / `SubagentStop` | サブエージェントの起動時 / 停止時 |
+| セッション | `SessionStart` / `SessionEnd` | セッションの開始 / 終了 |
+| 文脈 | `PreCompact` / `PostCompact` | 文脈圧縮の直前 / 完了後 |
+| | `InstructionsLoaded` | CLAUDE.md や `.claude/rules/*.md` が文脈に読み込まれたとき |
+| 環境の変化 | `FileChanged` | 監視対象のファイルがディスク上で変更されたとき |
+| | `CwdChanged` / `ConfigChange` | 作業ディレクトリの変更時 / 設定ファイルの変更時 |
+| その他 | `Notification` | 通知が出るとき |
+
+全イベントの一覧は公式ドキュメントの Hooks リファレンスを参照してください。
+
+フックの中身（ハンドラ）も、スクリプト実行だけではありません:
+
+| type | 何をするか |
+|---|---|
+| `command` | シェルコマンドを実行（本デモはこれ）。入力 JSON を標準入力で受け取り、終了コード・標準出力で結果を返す |
+| `http` | 入力 JSON を指定 URL に HTTP POST し、レスポンスで結果を返す |
+| `mcp_tool` | 設定済み MCP サーバーのツールを呼ぶ |
+| `prompt` | Claude モデルに1回だけ判定させ、JSON で結果を返す |
+| `agent` | ツールを使えるサブエージェントに条件を検証させる（実験的機能） |
 
 このデモでは、最も分かりやすい **ツール実行の前後（PreToolUse / PostToolUse）** の
 2つのフックを仕込んであります（設定: [.claude/settings.json](../../.claude/settings.json)）。
+
+> 補足: 設定ではスクリプトのパスを `node "${CLAUDE_PROJECT_DIR}"/.claude/hooks/...` と書いています。
+> `CLAUDE_PROJECT_DIR` はプロジェクトのルートを指すので、Claude が `cd` で別ディレクトリに
+> 移動していてもフックが確実に見つかります（プレースホルダはダブルクォートで囲むのが推奨）。
 
 | フック | タイミング | 中身 |
 |---|---|---|

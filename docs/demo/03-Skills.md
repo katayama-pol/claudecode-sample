@@ -11,9 +11,22 @@ Claude がその手順どおりに作業します。
   - **明示的**: `/new-command` のようにスラッシュで呼ぶ。
   - **自動**: SKILL.md の `description` に合う作業だと Claude 自身が判断して呼ぶこともある。
 - 置き場所: [.claude/skills/new-command/SKILL.md](../../.claude/skills/new-command/SKILL.md)。
-  スラッシュコマンド名は .claude/skills/new-command/ のディレクトリ名から /new-command になる。
-  `description` / `when_to_use` が自動発動の判断材料になる。
-  `name` は表示名として使われる。
+- フロントマターの主な項目:
+
+| 項目 | 役割 | このデモの値 |
+|---|---|---|
+| `name` | `/` メニューに出るコマンド名（省略時はディレクトリ名） | `new-command` |
+| `description` | 何をするスキルか。自動発動の判断材料 | サブコマンド追加の定型手順 |
+| `when_to_use` | どんなときに使うか。`description` と合わせて自動発動の判断材料になる | 「コマンドを追加して」等 |
+| `argument-hint` | 補完時に表示される引数のヒント | `[コマンド名]` |
+
+- 引数: `/new-command delete` の `delete` は、本文中の `$ARGUMENTS` に差し込まれます
+  （`$0`, `$1` … で位置ごとに受け取ることも可能）。
+- ほかにも、`disable-model-invocation: true`（自動発動させず `/` 呼び出し専用にする）や
+  `context: fork`（サブエージェントとして別コンテキストで実行する）などの指定があります。
+
+> 補足: 以前の「カスタムスラッシュコマンド」（`.claude/commands/`）は Skills に統合されました。
+> 既存の commands ファイルも引き続き動きますが、新しく作るなら Skills が推奨です。
 
 ## 打つプロンプト
 

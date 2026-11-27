@@ -15,10 +15,13 @@ Output style は「土台の振る舞いそのもの」を変える、影響範�
 （定義: [.claude/output-styles/senpai-mentor.md](../../.claude/output-styles/senpai-mentor.md)）
 
 - 発動タイミング: `/output-style` で選択している間、ずっと。
+  セッション途中で切り替えた場合は、**次のメッセージから**新しいスタイルが効きます（再起動不要）。
 - 選択内容はプロジェクトローカルの `.claude/settings.local.json`（`outputStyle`）に保存され、
   **セッションをまたいで永続**します（標準に戻すまで継続）。
-- 組み込みスタイルは **Default / Proactive / Explanatory / Learning** の4種類。
+- 組み込みスタイルは **Default / Proactive / Concise / Explanatory / Learning** の5種類。
   本デモの「先輩メンター」はカスタムスタイルです。
+- スタイル定義ファイル（`.md`）自体を作成・編集した場合は、Claude Code の再起動が必要です
+  （起動時に読み込まれるため）。
 
 ## 手順
 
@@ -33,10 +36,11 @@ src/store.ts に、IDでタスクを1件探す findById 関数を追加して。
 ### 2. スタイルを切り替える
 
 ```
-/output-style
+/output-style 先輩メンター
 ```
 
-ターミナルで /config が開くので、output-styleの一覧から **「先輩メンター」** を選択します。
+引数なしで `/output-style` と打つと、選べるスタイルの一覧（現在のスタイルに印付き）が表示されます。
+`/config` を開いて **Output style** から選ぶこともできます。
 
 ### 3. 同じ系統の作業をもう一度
 
@@ -58,10 +62,10 @@ src/store.ts に、未完了タスクだけ返す listPending 関数を追加し
 ### 4. 元に戻す
 
 ```
-/output-style
+/output-style Default
 ```
 
-から「Default」（標準）を選び直します。
+で標準スタイルに戻します。
 
 ## CLAUDE.md との違い（混同しやすい）
 

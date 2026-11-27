@@ -6,10 +6,15 @@
   "scripts": {
     "start": "node src/index.ts",
     "task": "node src/index.ts",
-    "test": "node --test"
+    "test": "node --test",
+    "typecheck": "tsc"
   },
   "engines": {
-    "node": ">=22.6.0"
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2"
   },
   "license": "MIT"
 }

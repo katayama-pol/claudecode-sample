@@ -10,7 +10,7 @@ Claude Code の主要機能が「**いつ・どう動いて・何がうれしい
 
 ## まず動かす（3分）
 
-前提: **Node.js 22.6 以上**（型付き `.ts` を直接実行するため。推奨は 20系ではなく 22/24系）と **Claude Code** がインストール済み。
+前提: **Node.js 22.18 以上**（型付き `.ts` をフラグなしで直接実行するため。推奨は 24系 LTS）と **Claude Code** がインストール済み。
 
 ```bash
 # 1. このフォルダを Claude Code で開く
@@ -23,7 +23,8 @@ node src/index.ts add "牛乳を買う"
 node src/index.ts done 1
 ```
 
-依存パッケージのインストールは不要です（標準のNodeだけで動きます）。
+実行・テストに依存パッケージのインストールは不要です（標準のNodeだけで動きます）。
+型チェック（`npm run typecheck`）を使う場合のみ、先に `npm install` を実行してください。
 
 ---
 
@@ -80,7 +81,7 @@ claudecode-sample/
 ├── data/tasks.json            ←   タスクの保存先（Hooksで保護）
 ├── docs/demo/                 ← 機能ごとの体験ガイド
 └── .claude/
-    ├── settings.json          ← ⑤ Hooks の設定
+    ├── settings.json          ← ⑤ Hooks の設定（＋使用モデル `opus`）
     ├── rules/                 ← ② 分割した規約ファイル
     │   ├── coding-style.md
     │   └── git-style.md

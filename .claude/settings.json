@@ -1,5 +1,5 @@
 {
-  "model": "claude-opus-4-6[1m]",
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/protect-data.js"
+            "command": "node \"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/protect-data.js"
           }
         ]
       }
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/post-edit-log.js"
+            "command": "node \"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/post-edit-log.js"
           }
         ]
       }

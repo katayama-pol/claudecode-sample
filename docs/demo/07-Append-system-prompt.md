@@ -43,9 +43,19 @@ claude --append-system-prompt "今回はセキュリティ観点を最優先し�
 claude --append-system-prompt "Respond in English for this session only."
 ```
 
-> 補足: `--system-prompt`（完全置換）系のオプションもありますが、通常は
-> 既存の振る舞いを保ったまま足せる `--append-system-prompt` が安全で使いやすいです。
-> 厳密なオプション名は `claude --help` で確認してください（バージョンで差があります）。
+## 関連オプション
+
+| オプション | 動作 | 指定方法 |
+|---|---|---|
+| `--append-system-prompt` | 既定のシステムプロンプトに**追記** | 文字列 |
+| `--append-system-prompt-file` | 既定のシステムプロンプトに**追記** | ファイルパス |
+| `--system-prompt` | システムプロンプトを**完全に置換** | 文字列 |
+| `--system-prompt-file` | システムプロンプトを**完全に置換** | ファイルパス |
+
+- いずれも対話モードと `-p`（非対話モード）の両方で使えます。
+- 長い指示や繰り返し使う指示は、ファイル版（`-file`）にしておくと管理しやすくなります。
+- 置換系は Claude Code 組み込みの振る舞いごと外れるため、通常は既存の振る舞いを保ったまま
+  足せる `--append-system-prompt` が安全で使いやすいです。
 
 ## 使い分けの早見表
 

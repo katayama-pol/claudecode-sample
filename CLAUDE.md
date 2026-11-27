@@ -17,7 +17,7 @@ Claude Code の各機能を体験するためのデモ用プロジェクトで�
 
 - 実行: `npm run task -- <コマンド>`（例: `npm run task -- list`）
 - テスト: `npm test`
-- 型チェック: `npx tsc`（typescript を入れている場合）
+- 型チェック: `npm run typecheck`（初回のみ `npm install` が必要）
 
 ## アーキテクチャ / 用語
 
@@ -30,7 +30,7 @@ Claude Code の各機能を体験するためのデモ用プロジェクトで�
 コーディング規約・Git規約は **Rules** として [.claude/rules/](.claude/rules/) に置いてあり、
 Claude Code が自動でロードします（CLAUDE.md から取り込んでいるわけではありません）。
 
-- `.claude/rules/coding-style.md` … `paths` 指定により `src/**/*.ts` を読んだときにロード
+- `.claude/rules/coding-style.md` … `paths` 指定により `src/**/*.ts` を読む・書く・編集するときにロード
 - `.claude/rules/git-style.md` … `paths` なしのため常時ロード
 
 ## 作業の進め方

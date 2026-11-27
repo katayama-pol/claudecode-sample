@@ -92,8 +92,9 @@ claudecode-sample/
     ├── output-styles/         ← ⑥ 出力スタイル
     │   └── senpai-mentor.md
     └── hooks/                 ← ⑤ Hooks スクリプト本体
-        ├── protect-data.js
-        └── post-edit-log.js
+        ├── protect-data.js       ←   tasks.json への直接書き込みをブロック
+        ├── post-edit-log.js      ←   編集のたびにログを記録
+        └── log-instructions.js   ←   CLAUDE.md / rules の読み込みを記録
 ```
 
 ---

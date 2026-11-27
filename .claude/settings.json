@@ -3,7 +3,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Edit|Write",
+        "matcher": "Edit|Write|Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
@@ -19,6 +19,16 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/post-edit-log.js"
+          }
+        ]
+      }
+    ],
+    "InstructionsLoaded": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/log-instructions.js"
           }
         ]
       }

@@ -4,3 +4,4 @@ dist/
 
 # Hooks デモが書き出すログ（デモ実行のたびに増える一時ファイル）
 .claude/edit-log.txt
+.claude/instructions-log.txt

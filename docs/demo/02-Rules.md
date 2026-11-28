@@ -77,11 +77,13 @@ cat .claude/instructions-log.txt
 ```
 
 ```
-2026-11-27T10:00:00.000Z  session_start    CLAUDE.md
-2026-11-27T10:00:00.000Z  include          .claude/architecture.md
-2026-11-27T10:00:00.000Z  session_start    .claude/rules/git-style.md
-2026-11-27T10:05:00.000Z  path_glob_match  .claude/rules/coding-style.md  ← src/index.ts を扱ったため
+2026-11-28T12:03:17.255Z  include          .claude/architecture.md
+2026-11-28T12:03:17.259Z  session_start    .claude/rules/git-style.md
+2026-11-28T12:03:17.261Z  session_start    CLAUDE.md
+2026-11-28T12:05:00.000Z  path_glob_match  .claude/rules/coding-style.md  ← src/index.ts を扱ったため
 ```
+
+（起動時の3行は同時に読み込まれるため、順番は前後することがあります）
 
 - 起動時（`session_start`）には CLAUDE.md と、`paths` なしの git-style.md が読み込まれる。
   architecture.md は CLAUDE.md の `@` インポート経由（`include`）で読み込まれる。
